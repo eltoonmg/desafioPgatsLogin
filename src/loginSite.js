@@ -18,9 +18,21 @@ const usuarios = [
 ]
 
 export function fazerLogin(email, senha){
+
+    
+
     for(let i = 0; i < usuarios.length; i++){
+
+        //Validar usuário e senha
         if(usuarios.at(i).email == email && usuarios.at(i).senha == senha){
+            
+            //Validar se as crédenciais estão expiradas
+             if (usuarios.at(i).expirado == true) {
+                throw new Error('Renove suas credenciais')
+            }
+            
             return 'Login realizado com sucesso'
         }
     }
+    return 'Usuário não encontrado.'
 }
